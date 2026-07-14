@@ -10,6 +10,31 @@
   <body>
     <h1>Student Record :</h1><br>
 
+    <a href = 'addstudent'><button type="button" class="btn btn-primary">Add</button><br><br></a>
+
+    {% for i in homepageobj %}
+    
+    {{i.name}} : {{i.studentid}} Faculty: {{i.course}} 
+
+    <form method ="GET" action = {% url 'editstudent' %}>
+      {% csrf_token %}
+     <input type ="hidden" value = '{{i.id}}' name = 'id2'>
+    <button type="sumbit" class="btn btn-primary">Edit</button><br><br>
+    </form>
+
+    
+    <form method ="POST" action = '{% url 'deletestudent' %}' >
+      {% csrf_token %}
+      <input type = "hidden" value = '{{i.id}}' name = 'id1'>
+       <button type="sumbit" class="btn btn-primary"> Delete</button><br><br>
+    </form>
+    
+
+
+    {% endfor %}
+
+    
+
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   </body>

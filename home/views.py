@@ -1,6 +1,52 @@
-from django.shortcuts import render
+from django.shortcuts import render,get_object_or_404,redirect
+from .models import Student
+from .forms import StudentForm
 
 # Create your views here.
 
 def homepage_view(request):
-    return render(request,'homepage.html')
+
+    homepageobj = Student.objects.all()
+    return render(request,'homepage.html',{'homepageobj':homepageobj})
+
+
+def addstudent_view(request):
+
+    if request.method =="POST":
+        addstudentobj = StudentForm(request.POST)
+        if addstudentobj.is_valid():
+            addstudentobj.save()
+            return redirect('homepage')
+
+
+
+    return render(request,'add_student.html',{'StudentForm':StudentForm})
+
+def deletestudent_view(request):
+
+    
+
+    if request.method == "POST":
+        id = request.POST.get('id1')
+        deleteobj = get_object_or_404(Student, id = id)
+        deleteobj.delete()
+
+
+    return redirect('homepage')
+
+def editstudent_view (request):
+
+    id = request.GET.get('id2')
+
+    if request.method == "GET":
+        obj = get_object_or_404(Student,id = id)
+        editobj = StudentForm(instance = obj)
+    else:
+        obj = get_object_or_404(Student,id = id)
+        newform = StudentForm(request.POST,instance = obj)
+        if newform.is_valid:
+            newform.save()
+            return redirect('homepage')
+    
+    return render(request,'edit_student.html',{'editobj':editobj })
+    

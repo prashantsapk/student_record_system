@@ -19,5 +19,9 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('', views.homepage_view , name = 'homepage')
+    path('', views.homepage_view , name = 'homepage'),
+    path('addstudent/', views.addstudent_view , name = 'addstudent'),
+    path('deletestudent/', views.deletestudent_view , name = 'deletestudent'),
+    path('editstudent/', views.editstudent_view , name = 'editstudent')
+    
 ]
