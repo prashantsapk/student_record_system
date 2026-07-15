@@ -24,5 +24,6 @@ urlpatterns = [
     path('deletestudent/', views.deletestudent_view , name = 'deletestudent'),
     path('editstudent/', views.editstudent_view , name = 'editstudent'),
     path('register/', views.register_view , name = 'register'),
+    path('login/', views.login_view , name = 'login')
     
 ]

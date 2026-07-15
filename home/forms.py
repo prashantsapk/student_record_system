@@ -1,5 +1,5 @@
 from django import forms
-from .models import Student
+from .models import Student,Account
 
 
 class StudentForm(forms.ModelForm):
@@ -8,3 +8,8 @@ class StudentForm(forms.ModelForm):
         model = Student
         fields = ("name","studentid","classroom","course")
 
+class LoginForm(forms.ModelForm):
+    
+    class Meta:
+        model = Account
+        fields = ("email","password")

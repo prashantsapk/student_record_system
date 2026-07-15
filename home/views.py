@@ -1,6 +1,6 @@
 from django.shortcuts import render,get_object_or_404,redirect
 from .models import Student,Account
-from .forms import StudentForm
+from .forms import StudentForm,LoginForm
 
 # Create your views here.
 
@@ -63,3 +63,26 @@ def register_view(request):
       
 
     return render(request,'register.html')
+
+
+def login_view(request):
+
+    if request.method == "GET":
+        obj = LoginForm() 
+    else:
+        obj = LoginForm(request.POST)
+        if obj.is_valid():
+            email =obj.cleaned_data['email']
+            password = obj.cleaned_data['password']
+            newobj = Account.objects.get(email= email)# fuck oop understand instance attribute, class attribute, class, instance yeti 4 ota kura
+            if newobj.password == password:
+                return redirect('homepage')
+
+
+
+
+    return render(request,"loginform.html",{'obj':obj})
+
+   
+    
+        
