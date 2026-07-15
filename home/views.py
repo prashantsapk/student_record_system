@@ -1,5 +1,5 @@
 from django.shortcuts import render,get_object_or_404,redirect
-from .models import Student
+from .models import Student,Account
 from .forms import StudentForm
 
 # Create your views here.
@@ -50,3 +50,16 @@ def editstudent_view (request):
     
     return render(request,'edit_student.html',{'editobj':editobj })
     
+def register_view(request):
+
+    if request.method =="POST":
+        email = request.POST.get('email')
+        password = request.POST.get('password')
+        confirmpassword = request.POST.get('confirmpassword')
+        if password == confirmpassword:
+            credential = Account(email = email, password = password)
+            credential.save()
+            redirect('homepage')
+      
+
+    return render(request,'register.html')
