@@ -59,7 +59,7 @@ def register_view(request):
         if password == confirmpassword:
             credential = Account(email = email, password = password)
             credential.save()
-            redirect('homepage')
+            return redirect('homepage')
       
 
     return render(request,'register.html')
